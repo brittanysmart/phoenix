@@ -278,7 +278,6 @@ const menuContainerCss = css`
  */
 export const MenuContainer = ({
   children,
-  ref,
   placement = "bottom end",
   minHeight = "var(--global-menu-min-height)",
   maxHeight = "var(--global-menu-max-height-large)",
@@ -286,14 +285,12 @@ export const MenuContainer = ({
   ...popoverProps
 }: PropsWithChildren &
   Omit<PopoverProps, "maxHeight" | "maxWidth"> & {
-    ref?: Ref<HTMLDivElement>;
     minHeight?: React.CSSProperties["minHeight"];
     maxHeight?: React.CSSProperties["maxHeight"];
     maxWidth?: React.CSSProperties["maxWidth"];
   }) => {
   return (
     <Popover
-      ref={ref}
       shouldFlip={false}
       placement={placement}
       css={menuContainerCss}

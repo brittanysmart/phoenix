@@ -1,5 +1,4 @@
 import { css } from "@emotion/react";
-import type { Ref } from "react";
 
 import {
   Button,
@@ -33,7 +32,6 @@ type AnnotationTooltipFilterActionsProps = {
   };
   onAppendFilterCondition: (condition: string) => void;
   onOpenChange?: (isOpen: boolean) => void;
-  popoverRef?: Ref<HTMLDivElement>;
   positiveOptimization?: boolean | null;
   targetKind?: "session" | "span" | "trace";
 };
@@ -129,8 +127,6 @@ export function AnnotationTooltipFilterActions(
         <MenuContainer
           placement="right top"
           shouldFlip
-          isNonModal
-          ref={props.popoverRef}
           minHeight={0}
           aria-label={`Filter ${targetLabel}`}
         >
