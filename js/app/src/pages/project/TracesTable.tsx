@@ -677,6 +677,7 @@ export function TracesTable(props: TracesTableProps) {
               <TraceAnnotationSummaryGroupTokens
                 trace={row.original.trace as RootSpanTrace}
                 annotationConfigsByName={annotationConfigsByName}
+                showFilterActions
               />
             </OverflowRow>
           );

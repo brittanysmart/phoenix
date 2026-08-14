@@ -6,6 +6,7 @@ import { getAnnotationTooltipFilters } from "./annotationFilterUtils";
 import { useSpanFilterActions } from "./SpanFiltersContext";
 
 type AnnotationTooltipFilterActionsProps = {
+  accessor?: "annotations" | "trace_annotations";
   className?: string;
   annotation: {
     name: string;
@@ -18,8 +19,8 @@ type AnnotationTooltipFilterActionsProps = {
 export function AnnotationTooltipFilterActions(
   props: AnnotationTooltipFilterActionsProps
 ) {
-  const { annotation, className, onAppendFilterCondition } = props;
-  const filters = getAnnotationTooltipFilters(annotation);
+  const { accessor, annotation, className, onAppendFilterCondition } = props;
+  const filters = getAnnotationTooltipFilters({ ...annotation, accessor });
 
   if (filters.length === 0) {
     return null;
@@ -69,6 +70,22 @@ export function SpanAnnotationTooltipFilterActions(
   return (
     <AnnotationTooltipFilterActions
       {...props}
+      onAppendFilterCondition={appendFilterCondition}
+    />
+  );
+}
+
+export function TraceAnnotationTooltipFilterActions(
+  props: Omit<
+    AnnotationTooltipFilterActionsProps,
+    "accessor" | "onAppendFilterCondition"
+  >
+) {
+  const { appendFilterCondition } = useSpanFilterActions();
+  return (
+    <AnnotationTooltipFilterActions
+      {...props}
+      accessor="trace_annotations"
       onAppendFilterCondition={appendFilterCondition}
     />
   );

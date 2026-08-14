@@ -8,6 +8,7 @@ import {
   Summary,
   SummaryValue,
 } from "@phoenix/pages/project/AnnotationSummary";
+import { TraceAnnotationTooltipFilterActions } from "@phoenix/pages/project/AnnotationTooltipFilterActions";
 
 import { hasAnnotationValue } from "./annotationUtils";
 import type { AnnotationOptimizationConfig } from "./optimizationUtils";
@@ -109,6 +110,9 @@ export const TraceAnnotationSummaryGroupTokens = ({
       annotationsByName={annotationsByName}
       annotationConfigsByName={annotationConfigsByName}
       showFilterActions={showFilterActions}
+      renderFilterActions={(annotation) => (
+        <TraceAnnotationTooltipFilterActions annotation={annotation} />
+      )}
     />
   );
 };
